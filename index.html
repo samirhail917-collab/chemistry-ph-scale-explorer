@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chemistry pH Scale Explorer</title>
+<style>body{font-family:system-ui,Arial,sans-serif;background:#fff1f2;color:#3a1020;margin:0;padding:32px}main{max-width:720px;margin:auto;background:#fff;padding:28px;border-radius:18px;box-shadow:0 10px 30px #0002}label{display:block;margin:16px 0 6px;font-weight:650}input,button{font:inherit;padding:12px;border-radius:10px;border:1px solid #e5b4c2;width:100%;box-sizing:border-box}button{background:#be123c;color:#fff;border:0;margin-top:20px;cursor:pointer;font-weight:700}#out{padding:16px;border-radius:12px;margin-top:20px;line-height:1.7;background:#ffe4e6}.bar{height:18px;border-radius:9px;background:linear-gradient(90deg,#dc2626,#f97316,#facc15,#22c55e,#06b6d4,#3b82f6,#7c3aed);margin:18px 0 6px}.scale{display:flex;justify-content:space-between;font-size:.85rem}</style></head>
+<body><main><h1>🧪 Chemistry pH Scale Explorer</h1>
+<p>Move across the pH scale and see whether a solution is acidic, neutral or alkaline. A quick study aid for chemistry students.</p>
+<div class="bar"></div><div class="scale"><span>0 strong acid</span><span>7 neutral</span><span>14 strong alkali</span></div>
+<label for="ph">pH value (0 to 14)</label><input id="ph" type="range" min="0" max="14" step="0.5" value="3">
+<button id="go">Explore</button><div id="out" aria-live="polite"></div>
+<p><strong>Remember:</strong> each pH step is a tenfold change in hydrogen-ion concentration.</p></main>
+<script>
+const out=document.getElementById('out');const slider=document.getElementById('ph');
+function calc(){const ph=Number(slider.value);let kind,example;
+if(ph<3){kind='Strongly acidic';example='stomach acid or lemon juice';}
+else if(ph<7){kind='Weakly acidic';example='vinegar, rainwater or milk';}
+else if(ph===7){kind='Neutral';example='pure water';}
+else if(ph<=11){kind='Weakly alkaline';example='baking soda solution or seawater';}
+else{kind='Strongly alkaline';example='bleach or sodium hydroxide solution';}
+out.innerHTML='<strong>pH '+ph.toFixed(1)+' — '+kind+'</strong><br>Typical example: '+example+'.<br>Hydrogen-ion concentration ≈ 10<sup>−'+ph.toFixed(1)+'</sup> mol/dm³.';}
+document.getElementById('go').addEventListener('click',calc);slider.addEventListener('input',calc);calc();
+</script></body></html>
